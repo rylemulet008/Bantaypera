@@ -1,18 +1,14 @@
-# Philippine Financial Scam SMS Dataset — Verified Evidence Summary (VER-001 to VER-170)
-
-| Dataset_label | Record_Count | Share_of_Total | Usage_in_Python_Pipeline |
-| :---: | :---: | :---: | :---: |
-| SCAM_PATTERN_EVIDENCE_NOT_SMS | 83 | 48.82% | Regulatory zero-link/zero-OTP rules, spoofing advisories, and feature heuristics |
-| SCAM | 66 | 38.82% | Verbatim/documented English, Tagalog & Taglish scam SMS examples with verified Source_URLs |
-| SCAM_EVIDENCE_NOT_SMS | 15 | 8.82% | Documented SEC and PSE enforcement advisories & Cease and Desist Orders |
-| LEGITIMATE_SECURITY_NOTIFICATION_EXAMPLE | 6 | 3.53% | Verbatim legitimate security/awareness texts quoted by GCash, Maya, and NTC |
-| Total Verified Entries | 170 | 100.00% | 100% backed by verified Source_URL and Verification_Status |
-
-## Quality Assurance
-
-| Quality Assurance Metric | Value |
-| :---: | :---: |
-| Entries with Verified Source_URL | 170 |
-| Missing Source_URL Count | 0 |
-| Trainable Verbatim/Documented SMS Rows (SCAM + LEGITIMATE) | 72 |
-| Rule & Advisory Evidence Rows (*_NOT_SMS) | 98 |
+Philippine Financial Scam SMS Dataset — Verified Evidence Summary (VER-001 to VER-170),,,
+,,,
+Dataset_label,Record_Count,Share_of_Total,Usage_in_Python_Pipeline
+SCAM_PATTERN_EVIDENCE_NOT_SMS,     83,    48.82%,"Regulatory zero-link/zero-OTP rules, spoofing advisories, and feature heuristics"
+SCAM,     66,    38.82%,"Verbatim/documented English, Tagalog & Taglish scam SMS examples with verified Source_URLs"
+SCAM_EVIDENCE_NOT_SMS,     15,    8.82%,Documented SEC and PSE enforcement advisories & Cease and Desist Orders
+LEGITIMATE_SECURITY_NOTIFICATION_EXAMPLE,     6,    3.53%,"Verbatim legitimate security/awareness texts quoted by GCash, Maya, and NTC"
+Total Verified Entries,    170,   100.00%,100% backed by verified Source_URL and Verification_Status
+,,,
+Quality Assurance Metric,Value,,
+Entries with Verified Source_URL,    170,,
+Missing Source_URL Count,     0,,
+Trainable Verbatim/Documented SMS Rows (SCAM + LEGITIMATE),     72,,
+Rule & Advisory Evidence Rows (*_NOT_SMS),     98,,
