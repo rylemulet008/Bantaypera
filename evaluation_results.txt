@@ -1,0 +1,42 @@
+==================================================================
+BANTAYPERA MODEL EVALUATION (TF-IDF + Logistic Regression)
+==================================================================
+Synthetic training messages : 192
+REAL messages (Philippines) : 73
+label
+Safe                      25
+Bank/E-Wallet Phishing    24
+Non-Finance Scam          24
+  Safe 25 | Scam 48 | always-say-Scam baseline accuracy = 65.8%
+  (Accuracy is only meaningful if it beats this baseline.)
+
+(A message counts as flagged when P(scam) >= 50%, like the app. Exact type = highest-probability class.)
+
+TEST 1: BEFORE adding real data (train on synthetic only, test on all real messages)
+  Safe vs Scam accuracy 49.3% | scams caught 41.7% | safe correct 64.0%
+
+TEST 2: 75% train / 25% test on REAL messages (30 different random splits)
+  (training = all synthetic + 75% of real; test = unseen 25% of real, by source post)
+  Safe vs Scam accuracy : mean 88.9% | min 61.1% | max 100.0%
+  Balanced accuracy     : mean 87.6%
+  Scams caught          : mean 91.9%
+  Safe messages correct : mean 83.2%
+  Exact-type accuracy   : mean 79.7%
+  Splits with accuracy >= 75%: 27/30
+
+Detailed example split: 54 real train / 19 real test
+  accuracy 84.2%
+             pred Safe  pred Scam
+actual Safe          5          2
+actual Scam          1         11
+
+TEST 3: 5-fold cross-validation on REAL messages (20 repeats, grouped by source post)
+  Safe vs Scam accuracy : 89.0% (+/- 1.5%)
+  Balanced accuracy     : 87.5%
+  Scams caught          : 92.1%
+  Safe messages correct : 83.0%
+  Exact-type accuracy   : 81.2%
+
+TEST 4 (reference): synthetic hold-out set, trained on synthetic only
+  53 messages | Safe vs Scam accuracy 96.2% | exact-type 100.0%
+  NOTE: this set was written by the same team, so it is optimistic.
