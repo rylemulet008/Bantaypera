@@ -1,0 +1,11 @@
+﻿Field,Guidance
+Purpose,Starter collection for a Philippine financial-scam SMS detection dataset.
+Critical labeling rule,Only mark a message as a verbatim real scam SMS when a credible source reproduces the exact message or screenshot.
+SCAM,A source explicitly identifies the exact message as fraudulent/scam.
+SCAM_EVIDENCE_NOT_SMS,An official source documents a scam scheme but does not reproduce an exact SMS.
+LEGITIMATE_SECURITY_NOTIFICATION_EXAMPLE,A genuine service/security notification quoted by the provider; context may still indicate account compromise.
+SCAM_PATTERN_EVIDENCE_NOT_SMS,"Official guidance describing a scam method, not a message sample."
+Privacy,"Do not include real phone numbers, account numbers, OTPs, names, or victim identifiers in the training data."
+Recommended next step,"Collect more verbatim samples from official advisories and preserve source URL, page number, capture date, and evidence type."
+Model Training Tip,"Use verbatim/documented Verified_Source_Evidence records (66 SCAM and 6 LEGITIMATE_SECURITY_NOTIFICATION_EXAMPLE rows) together with deterministic regulatory zero-link & zero-OTP rules (VER-007, VER-020, VER-027–VER-030, VER-039–VER-040, VER-063, VER-083–VER-100, VER-143–VER-152) for feature extraction and model evaluation."
+Source & License Verification,All 170 entries in Verified_Source_Evidence (VER-001 through VER-170) include a direct Source_URL and Verification_Status confirming official or credible provenance.
