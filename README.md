@@ -36,11 +36,27 @@ User text -> app.py (Streamlit UI) -> services/analyzer.py -+-> services/gemini_
                                      <------- combined verdict, risk, advice -------------+
 ```
 
+## What to do: advice from verified sources
+After every check, BantayPera shows step-by-step advice for the user's situation, in English, Taglish or Bisaya. Every step is tied to rows in `data/verified_sources.csv` (GCash, Maya, BSP, SEC, PSE, NTC, CICC, PNP-ACG, banks and others), and the sources are listed under each result.
+
+| Situation | Examples of the verified steps |
+|---|---|
+| Money not received, "sent by mistake", proof of payment | Do not send or return money until you see it in your own account. Check the official app: GCash sends transfer confirmations to the App Inbox, not SMS links. Check with your friend on a number you already have. Report in GCash: Transactions > Get Help > Report as scam. |
+| Fake bank or e-wallet alert | Do not tap links (BSP rules ban links in bank SMS). Never share OTP or MPIN. Use the app's kill switch and money lock. |
+| Investment or crypto offer | Check the SEC Check App for registration and a secondary license. Stocks are bought only through PSE-accredited Trading Participants. Do not pay release or withdrawal fees. |
+| Online loan | Do not pay upfront processing or release fees. Borrow only from SEC-registered lenders. Do not give contacts or photos if someone threatens you. |
+| "New number" or emergency money request | Do not send money or load. Check with the person on a number you already have. |
+| Prize, job or government text | You cannot win a raffle you did not join. Jobs that need a deposit are tasking scams. Agencies do not text links or fees. |
+
+Every scam or suspicious result also shows how to save evidence (screenshots of the sender, date, message, link and account number) and where to report: NTC 1555, CICC 1326, PNP-ACG, telco hotlines, and BSP Online Buddy for unresolved bank complaints. The advice is chosen by `services/advice_service.py` from the message text and the detected scam type.
+
+![Advice for a money-not-received situation](docs/screenshots/advice-not-received.png)
+
 ## User guide
 **Manual check tab**
 1. Pick a sample message (GCash scam, investment, wrong send, online loan or safe receipt) or paste your own (max 1000 characters).
 2. Choose the explanation language in the sidebar (Taglish, English or Bisaya).
-3. Click **Analyze**. You get the verdict, risk score, scam type, the ML second opinion, red flags and advice.
+3. Click **Analyze**. You get the verdict, risk score, scam type, the ML second opinion, step-by-step advice for your situation and the verified sources behind it.
 4. The **History and Dashboard** section shows your checks and two charts (verdicts and scam types) for the session.
 
 **Auto-detect inbox (simulation) tab**
@@ -87,7 +103,9 @@ app.py                       Streamlit UI (two tabs)
 services/gemini_service.py   Gemini API call, retries, fallback models, caching
 services/ml_service.py       TF-IDF + Logistic Regression
 services/analyzer.py         Combines both results
-data/real_messages.csv       73 REAL Philippine messages (with source links)
+services/advice_service.py   Step-by-step advice, each step linked to verified source rows
+data/real_messages.csv       145 REAL Philippine messages (with source links)
+data/verified_sources.csv    170-row verified-source dataset (reference, 72 usable SMS merged)
 data/training_messages.csv   192 labeled synthetic messages (training)
 data/test_messages.csv       53 hold-out messages (testing and inbox simulation)
 evaluate.py                  Accuracy evaluation (75/25 split, CV, hold-out)
@@ -98,9 +116,9 @@ docs/screenshots/            Screenshots used in this README
 ```
 
 ## Accuracy
-On the 73 real messages (grouped by source post so there is no leakage), the local model scores about 89% Safe vs Scam accuracy in cross-validation and catches about 92% of scams. A model that always says "Scam" would only get 65.8%.
+On the 145 real messages (grouped by source post so there is no leakage), the local model scores about 88% Safe vs Scam accuracy in cross-validation and catches about 93% of scams. A model that always says "Scam" would get 78.6%, so the gain is about 10 points. About 30% of legitimate messages are wrongly flagged, because the real data has few legitimate examples.
 
-**Limitation:** the real dataset has no Investment/Crypto, Online Loan or Fake Payment/Send-Money messages yet. Those three types are trained on synthetic messages only, so their real-world accuracy is not measured. Details are in `EVALUATION_REPORT.md`. Reproduce with `python evaluate.py`.
+**Limitation:** the real dataset has no Investment/Crypto messages and only 3 Online Loan and 5 Fake Payment/Send-Money messages. Investment is trained on synthetic messages only, so its real-world accuracy is not measured. Details are in `EVALUATION_REPORT.md`. Reproduce with `python evaluate.py`.
 
 ## Libraries and AI models
 - **Libraries and frameworks:** Streamlit, Pandas, Plotly, scikit-learn, google-genai

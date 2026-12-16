@@ -48,9 +48,9 @@ Return ONLY a JSON object with these keys:
 - scam_type: one of {SCAM_TYPES} ("None" if Safe)
 - red_flags: list of 1-5 short strings (empty list if Safe)
 - explanation: 1-3 sentences explaining the verdict
-- advice: 1-3 sentences on what the user should do next. For investment scams, tell the user to check the company
-  on the official SEC website before sending any money. For bank or e-wallet issues, tell the user to contact the bank
-  or GCash/Maya through the official app or hotline printed on the card.
+- advice: one short sentence. The app shows detailed steps from verified sources separately.
+If the message is a person describing money they were told was sent but never arrived, or a text asking to
+return money sent by mistake, treat it as Suspicious with scam_type "Fake Payment/Send-Money".
 Write red_flags, explanation and advice in the requested language."""
 
 SCHEMA = {

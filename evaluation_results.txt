@@ -2,40 +2,42 @@
 BANTAYPERA MODEL EVALUATION (TF-IDF + Logistic Regression)
 ==================================================================
 Synthetic training messages : 192
-REAL messages (Philippines) : 73
+REAL messages (Philippines) : 145
 label
-Safe                      25
-Bank/E-Wallet Phishing    24
-Non-Finance Scam          24
-  Safe 25 | Scam 48 | always-say-Scam baseline accuracy = 65.8%
+Non-Finance Scam           59
+Bank/E-Wallet Phishing     47
+Safe                       31
+Fake Payment/Send-Money     5
+Online Loan                 3
+  Safe 31 | Scam 114 | always-say-Scam baseline accuracy = 78.6%
   (Accuracy is only meaningful if it beats this baseline.)
 
 (A message counts as flagged when P(scam) >= 50%, like the app. Exact type = highest-probability class.)
 
 TEST 1: BEFORE adding real data (train on synthetic only, test on all real messages)
-  Safe vs Scam accuracy 49.3% | scams caught 41.7% | safe correct 64.0%
+  Safe vs Scam accuracy 60.0% | scams caught 59.6% | safe correct 61.3%
 
 TEST 2: 75% train / 25% test on REAL messages (30 different random splits)
   (training = all synthetic + 75% of real; test = unseen 25% of real, by source post)
-  Safe vs Scam accuracy : mean 88.9% | min 61.1% | max 100.0%
-  Balanced accuracy     : mean 87.6%
-  Scams caught          : mean 91.9%
-  Safe messages correct : mean 83.2%
-  Exact-type accuracy   : mean 79.7%
-  Splits with accuracy >= 75%: 27/30
+  Safe vs Scam accuracy : mean 93.4% | min 89.2% | max 100.0%
+  Balanced accuracy     : mean 85.5%
+  Scams caught          : mean 99.4%
+  Safe messages correct : mean 71.7%
+  Exact-type accuracy   : mean 87.8%
+  Splits with accuracy >= 75%: 30/30
 
-Detailed example split: 54 real train / 19 real test
-  accuracy 84.2%
+Detailed example split: 108 real train / 37 real test
+  accuracy 100.0%
              pred Safe  pred Scam
-actual Safe          5          2
-actual Scam          1         11
+actual Safe          8          0
+actual Scam          0         29
 
 TEST 3: 5-fold cross-validation on REAL messages (20 repeats, grouped by source post)
-  Safe vs Scam accuracy : 89.0% (+/- 1.5%)
-  Balanced accuracy     : 87.5%
-  Scams caught          : 92.1%
-  Safe messages correct : 83.0%
-  Exact-type accuracy   : 81.2%
+  Safe vs Scam accuracy : 88.4% (+/- 0.9%)
+  Balanced accuracy     : 81.5%
+  Scams caught          : 93.5%
+  Safe messages correct : 69.5%
+  Exact-type accuracy   : 81.1%
 
 TEST 4 (reference): synthetic hold-out set, trained on synthetic only
   53 messages | Safe vs Scam accuracy 96.2% | exact-type 100.0%

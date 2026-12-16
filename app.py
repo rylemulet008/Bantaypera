@@ -18,6 +18,7 @@ SAMPLES = {
     "GCash scam": "ALERT: Ang GCash account mo ay LIMITED na. I-verify agad sa gcash-verify-ph.xyz/login at ilagay ang OTP o ma-block permanently within 24 hrs.",
     "Investment": "Mag-invest ng P5,000 ngayon, kikita ka ng P15,000 in 7 days! GUARANTEED, SEC registered daw. Limited slots lang, message mo ko sa Telegram.",
     "Wrong send": "Pa-send naman po ng P2,000 sa GCash, nagkamali po ako ng send sa inyo ng P5,000. Pakibalik po agad, salamat.",
+    "Not received": "Sabi ng friend ko nag-send siya ng 10,000 pesos sa GCash ko pero wala akong natanggap.",
     "Online loan": "Naa kay pre-approved nga loan nga PHP 30,000! Ipadala ang processing fee nga PHP 1,000 sa GCash aron ma-release ugma.",
     "Safe receipt": "GCash: You received PHP 750.00 from Pedro L. Ref No. 4417203958. Thank you for using GCash.",
 }
@@ -31,6 +32,29 @@ def get_secret(name: str, default=None):
         return st.secrets[name]
     except Exception:
         return os.environ.get(name, default)
+
+
+LABELS = {
+    "English": {"do": "What to do", "report": "Report it", "src": "Where this advice comes from (verified sources)"},
+    "Taglish": {"do": "Ano ang gagawin", "report": "I-report", "src": "Saan galing ang payong ito (verified sources)"},
+    "Bisaya": {"do": "Unsay buhaton", "report": "I-report", "src": "Asa gikan kini nga tambag (verified sources)"},
+}
+
+
+def show_playbook(pb: dict, verdict: str, language: str | None = None):
+    """Show the step-by-step advice, the reporting steps and the verified sources behind them."""
+    labels = LABELS[language or st.session_state.get("lang", "English")]
+    box = st.success if verdict == "Safe" else st.warning if verdict == "Suspicious" else st.error
+    box(f"**{labels['do']}: {pb['title']}**")
+    for n, step in enumerate(pb["steps"], 1):
+        st.markdown(f"{n}. {step['text']}")
+    if pb["report"]:
+        with st.expander(f"📣 {labels['report']}"):
+            for step in pb["report"]:
+                st.markdown(f"- {step['text']}")
+    with st.expander(f"📚 {labels['src']}"):
+        for s in pb["sources"]:
+            st.markdown(f"- **{s['id']}** · {s['org']} · [link]({s['url']})")
 
 
 @st.cache_resource
@@ -54,8 +78,9 @@ st.caption("AI Finance Scam Detector for Taglish and Bisaya messages: GCash and 
 with st.sidebar:
     st.header("Settings")
     language = st.radio("Explanation language", ["Taglish", "English", "Bisaya"], index=1)
+    st.session_state["lang"] = language
     st.markdown("---")
-    st.markdown("**How to use**\n1. Paste the text message\n2. Click *Analyze*\n3. Read the verdict and advice")
+    st.markdown("**How to use**\n1. Paste the text message\n2. Click *Analyze*\n3. Read the verdict and the steps to take")
     st.markdown("---")
     st.info("Do not paste personal info (OTP, password, full account number). "
             "Messages you analyze are sent to the Google Gemini API.")
@@ -98,7 +123,7 @@ with tab_manual:
                 st.markdown("**Red flags:**")
                 for flag in res["red_flags"]:
                     st.markdown(f"- 🚩 {flag}")
-            st.success(f"**What to do:** {res['advice']}")
+            show_playbook(res["playbook"], res["verdict"])
             if res.get("agreement") is True:
                 st.caption("Gemini and the ML model agree.")
             elif res.get("agreement") is False:
